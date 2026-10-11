@@ -1,8 +1,15 @@
 /*
  * Tokens de la interfaz. Los componentes solo usan estos nombres;
  * el tema (claro u oscuro) se define por completo en este archivo.
+ *
+ * Tema oscuro sobrio: grafito con un tinte frío, superficies planas,
+ * filos finos y un solo azul de acción. Todos los pares de texto y
+ * fondo cumplen WCAG AA (4.5:1).
  */
 :root {
+  /* Controles nativos (barras de desplazamiento, lista del select) en oscuro */
+  color-scheme: dark;
+
   /* Marca (brand board): solo logo, favicon y wordmark */
   --color-cyan:   #00E5FF;
   --color-blue:   #3B82F6;
@@ -11,65 +18,69 @@
   --grad-brand:   linear-gradient(135deg, #00E5FF 0%, #3B82F6 50%, #8B5CF6 100%);
 
   /* Superficies */
-  --bg:             #FAFAF8;
-  --bg-alt:         #F2F1EC;
-  --surface:        #FFFFFF;
-  --surface-sunken: #F5F4F0;
-  --border:         #E5E3DD;
-  --border-strong:  #D2CFC6;
+  --bg:             #0E1116;
+  --bg-alt:         #12161C;
+  --surface:        #161B22;
+  --surface-sunken: #0F1318;
+  --border:         #262C36;
+  --border-strong:  #343B47;
 
   /* Texto */
-  --text:   #0B1220;
-  --text-2: #475467;
-  --text-3: #667085;
+  --text:   #ECEEF2;
+  --text-2: #A4ADBB;
+  --text-3: #7F8897;
 
-  /* Acción: un solo azul, con contraste AA para texto blanco */
+  /* Acción: un solo azul, con contraste AA para texto blanco.
+     En oscuro el hover aclara un poco el azul en lugar de oscurecerlo. */
   --accent:       #2D5BE3;
-  --accent-hover: #2149C4;
+  --accent-hover: #3B68E9;
   --on-accent:    #FFFFFF;
-  --link:         #2D5BE3;
-  --focus:        #2D5BE3;
-  --selection:    rgba(45, 91, 227, 0.16);
+  --link:         #8AAEFF;
+  --focus:        #8AAEFF;
+  --selection:    rgba(138, 174, 255, 0.24);
 
-  /* Productos */
-  --gova:        #0C8479;
-  --gova-text:   #0A7268;
-  --gova-soft:   rgba(12, 132, 121, 0.08);
-  --miga:        #6E49D8;
-  --miga-text:   #6E49D8;
-  --miga-soft:   rgba(110, 73, 216, 0.08);
+  /* Productos: tonos más claros para leerse sobre grafito */
+  --gova:        #2DB5A3;
+  --gova-text:   #3CC2B0;
+  --gova-soft:   rgba(60, 194, 176, 0.12);
+  --miga:        #9A7EF8;
+  --miga-text:   #A68BFA;
+  --miga-soft:   rgba(166, 139, 250, 0.12);
 
   /* Estados de producto (punto de la etiqueta) */
-  --status-ok:       #1F8F55;
-  --status-progress: #C77D0A;
-  --status-planned:  #2D5BE3;
-  --status-vision:   #98A2B3;
+  --status-ok:       #3FB97A;
+  --status-progress: #E0A23A;
+  --status-planned:  #7A9EFF;
+  --status-vision:   #6E7787;
 
   /* Errores y avisos del formulario */
-  --danger:      #B42318;
-  --danger-soft: #FEF3F2;
-  --notice:      #344054;
-  --notice-soft: #F2F4F7;
+  --danger:      #F97066;
+  --danger-soft: #2A1517;
+  --notice:      #C9D0DB;
+  --notice-soft: #1B2129;
 
-  /* Elevación */
-  --shadow-1: 0 1px 2px rgba(11, 18, 32, 0.06);
-  --shadow-2: 0 1px 2px rgba(11, 18, 32, 0.04), 0 8px 24px rgba(11, 18, 32, 0.06);
-  /* Capturas en la escena 3D: sombra suave proyectada sobre la superficie */
+  /* Flecha del select: un data URI no acepta var(); el trazo es --text-3 */
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237F8897' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+
+  /* Elevación: sombras negras, más profundas que en claro */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.30), 0 10px 28px rgba(0, 0, 0, 0.40);
+  /* Capturas en la escena 3D: filo claro y sombra negra, profunda y suave */
   --shadow-screen:
-    0 1px 1px rgba(11, 18, 32, 0.05),
-    0 4px 8px rgba(11, 18, 32, 0.05),
-    0 16px 32px rgba(11, 18, 32, 0.07),
-    0 40px 80px rgba(11, 18, 32, 0.10);
-  --screen-border: rgba(11, 18, 32, 0.10);
-  --stage-surface: #EFEDE7;
+    0 1px 1px rgba(0, 0, 0, 0.30),
+    0 4px 8px rgba(0, 0, 0, 0.28),
+    0 16px 32px rgba(0, 0, 0, 0.34),
+    0 40px 80px rgba(0, 0, 0, 0.50);
+  --screen-border: rgba(255, 255, 255, 0.10);
+  --stage-surface: #13171D;
 
-  /* Pie de página: navy de marca */
-  --footer-bg:     #0B1220;
+  /* Pie de página: un poco más oscuro que el fondo, con filo superior */
+  --footer-bg:     #0A0D11;
   --footer-text:   #E6E9EF;
   --footer-text-2: #9AA5B8;
-  --footer-border: rgba(255, 255, 255, 0.08);
+  --footer-border: #262C36;
 
-  --nav-bg: #FAFAF8;
+  --nav-bg: #0E1116;
 
   --font-base: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
 

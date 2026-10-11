@@ -60,13 +60,13 @@ test.describe('Rebrand InDaxion', () => {
         bodyBg: getComputedStyle(document.body).backgroundColor,
       }
     })
-    // Los colores del brand board no cambian; el fondo es el del tema claro
+    // Los colores del brand board no cambian; el fondo es el del tema oscuro (--bg #0E1116)
     expect(tokens).toEqual({
       blue: '#3B82F6',
       purple: '#8B5CF6',
       cyan: '#00E5FF',
       navy: '#0B1220',
-      bodyBg: 'rgb(250, 250, 248)',
+      bodyBg: 'rgb(14, 17, 22)',
     })
   })
 })
